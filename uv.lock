@@ -603,7 +603,7 @@ build = [{ name = "hatch", specifier = ">=1.18.2" }]
 dev = [
     { name = "astropy", specifier = ">=8.0.3" },
     { name = "h5py", marker = "python_full_version < '3.15'", specifier = ">=3.16.0" },
-    { name = "hypothesis", specifier = ">=6.170.23" },
+    { name = "hypothesis", specifier = ">=6.170.24" },
     { name = "lalsuite", marker = "sys_platform != 'win32'", specifier = ">=8.0.2" },
     { name = "mutmut", specifier = ">=3.9.0" },
     { name = "prek", specifier = ">=0.5.12" },
