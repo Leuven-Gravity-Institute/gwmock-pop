@@ -43,12 +43,12 @@ dev = [
   # For the equation-of-state tests (the eos extra); lalsuite publishes no Windows wheels.
   "lalsuite>=8.0.2; sys_platform != 'win32'",
   "astropy>=8.0.3",
-  "hypothesis>=6.170.28",
+  "hypothesis>=6.170.29",
   "prek>=0.6.0",
   "pytest-cov>=7.1.0",
   "pytest-mock>=3.17.0",
   "pytest>=9.2.0",
-  "pytest-github-actions-annotate-failures>=0.4.2",
+  "pytest-github-actions-annotate-failures>=0.4.3",
   "mutmut>=3.10.0",
 ]
 docs = ["zensical>=0.1.5", "mkdocstrings-python>=2.0.11"]
