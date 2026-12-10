@@ -44,7 +44,7 @@ dev = [
   "lalsuite>=8.0.2; sys_platform != 'win32'",
   "astropy>=8.0.3",
   "hypothesis>=6.170.32",
-  "prek>=0.6.0",
+  "prek>=0.6.1",
   "pytest-cov>=7.1.0",
   "pytest-mock>=3.17.0",
   "pytest>=9.2.0",
