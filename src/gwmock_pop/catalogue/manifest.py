@@ -297,6 +297,27 @@ DUPLETSA2026_PBH = CatalogueFile(
     archive=DUPLETSA2026_INJECTIONS,
 )
 
+#: Zenodo record of Dupletsa et al. 2026's primordial black-hole binaries at 0.43 times their rate density.
+DUPLETSA2026_PBH_RATE_X043_RECORD = "https://zenodo.org/records/25008073"
+
+#: Dupletsa et al. 2026's primordial black-hole binaries at 0.43 times their rate density, published by
+#: the data owner as its own record: the unscaled file's layout, columns and spin reference, 825,678
+#: rows a year.
+DUPLETSA2026_PBH_RATE_X043 = CatalogueFile(
+    name="dupletsa2026_pbh_rate_x0.43",
+    source_class="PBH",
+    filename="PBHs_rate_x0.43.h5",
+    sha256="846be86cab9e9289f8fb5ec0ce0050f1c0de81bda8e2d9be8ae66ae17e184431",
+    size_bytes=125_515_344,
+    n_rows=825_678,
+    extra_columns=("chi1x", "chi1y", "chi2x", "chi2y"),
+    spin_reference_frequency=2.0,
+    layout="gwfast",
+    download_url="https://zenodo.org/records/25008073/files/PBHs_rate_x0.43.h5?download=1",
+    record=DUPLETSA2026_PBH_RATE_X043_RECORD,
+    citation=DUPLETSA2026_CITATION,
+)
+
 #: The record's populations, in draw order: binary neutron stars, Pop I/II binary black holes, Pop III
 #: binary black holes, primordial black holes. As for the design-comparison files, the order is part
 #: of a seeded draw's identity.
@@ -331,6 +352,19 @@ IORIO2023_NSBH = CatalogueFile(
 )
 
 
+#: Every catalogue file gwmock-pop pins, by short name. A configuration may name one of them, and a
+#: catalogue given by record, file and digest that matches one of them is read with its pinned entry.
+PINNED_CATALOGUES: dict[str, CatalogueFile] = {
+    catalogue.name: catalogue
+    for catalogue in (
+        *COBA_CATALOGUES,
+        *DUPLETSA2026_CATALOGUES,
+        DUPLETSA2026_PBH_RATE_X043,
+        IORIO2023_NSBH,
+    )
+}
+
+
 def catalogue_url(name: str) -> str:
     """Return the pinned download URL for a named catalogue.
 
@@ -359,10 +393,13 @@ __all__ = [
     "DUPLETSA2026_CITATION",
     "DUPLETSA2026_INJECTIONS",
     "DUPLETSA2026_PBH",
+    "DUPLETSA2026_PBH_RATE_X043",
+    "DUPLETSA2026_PBH_RATE_X043_RECORD",
     "DUPLETSA2026_POP3_BBH",
     "DUPLETSA2026_RECORD",
     "IORIO2023_NSBH",
     "IORIO2023_NSBH_RECORD",
+    "PINNED_CATALOGUES",
     "SCIENCE_REFERENCE_CITATION",
     "TDS_BASE_URL",
     "TDS_CATALOGUE_DOCUMENT",

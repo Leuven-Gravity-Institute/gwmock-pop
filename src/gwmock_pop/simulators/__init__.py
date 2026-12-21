@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .burst import StandardCandleBurstPopulation
+    from .catalogue import CataloguePopulation
     from .cbc import BBHSimulator, BNSSimulator, CBCSimulator, NSBHSimulator
     from .graph import GraphSimulator
     from .mixture import MixtureSimulator
@@ -17,6 +18,7 @@ __all__ = [
     "BBHSimulator",
     "BNSSimulator",
     "CBCSimulator",
+    "CataloguePopulation",
     "GraphSimulator",
     "MixtureSimulator",
     "NSBHSimulator",
@@ -32,6 +34,7 @@ def __getattr__(name: str) -> Any:
         "BBHSimulator": ".cbc",
         "BNSSimulator": ".cbc",
         "CBCSimulator": ".cbc",
+        "CataloguePopulation": ".catalogue",
         "GraphSimulator": ".graph",
         "MixtureSimulator": ".mixture",
         "NSBHSimulator": ".cbc",
