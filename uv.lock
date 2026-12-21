@@ -577,6 +577,7 @@ dev = [
     { name = "pytest-cov" },
     { name = "pytest-github-actions-annotate-failures" },
     { name = "pytest-mock" },
+    { name = "scipy" },
 ]
 docs = [
     { name = "mkdocstrings-python" },
@@ -613,6 +614,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-github-actions-annotate-failures", specifier = ">=0.4.3" },
     { name = "pytest-mock", specifier = ">=3.17.0" },
+    { name = "scipy", specifier = ">=1.15" },
 ]
 docs = [
     { name = "mkdocstrings-python", specifier = ">=2.0.11" },
