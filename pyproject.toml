@@ -45,7 +45,7 @@ dev = [
   "astropy>=8.0.3",
   # For the tests that check against SciPy's distributions, integrators and splines. jax 0.12.2 no
   # longer brings it in.
-  "scipy>=1.15",
+  "scipy>=1.18.1",
   "hypothesis>=6.177.1",
   "prek>=0.6.1",
   "pytest-cov>=7.1.0",
