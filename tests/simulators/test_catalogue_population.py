@@ -6,6 +6,7 @@ import dataclasses
 import hashlib
 import json
 import zipfile
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from typing import Self
@@ -598,9 +599,10 @@ def test_the_metadata_tells_spin_reference_frequencies_apart(published):
         _population(
             entries, cache, catalogues=[{**entries["pbh"], "spin_reference_frequency": value}], classes=None
         ).metadata["catalogues"][0]["spin_reference_frequency"]
-        for value in (2, 20.0, None)
+        for value in (2, 20.0, Decimal("2.5"), None)
     ]
-    assert recorded == [2.0, 20.0, None]
+    assert recorded == [2.0, 20.0, 2.5, None]
+    assert [type(value) for value in recorded[:3]] == [float] * 3
 
 
 @pytest.mark.parametrize(
@@ -618,6 +620,10 @@ def test_the_metadata_tells_spin_reference_frequencies_apart(published):
         [2.0],
         np.array(2.0),
         pytest.param(10**400, id="too large for a float"),
+        Decimal("-2.5"),
+        Decimal("NaN"),
+        Decimal("sNaN"),
+        Decimal("Infinity"),
     ],
 )
 def test_an_unusable_spin_reference_frequency_is_refused_naming_the_catalogue(published, value):
