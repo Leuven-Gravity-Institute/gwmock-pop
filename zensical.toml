@@ -136,6 +136,7 @@ nav = [
     { "Catalogue Draws" = [
       { "Overview" = "api/catalogue/index.md" },
       { "Layouts" = "api/catalogue/layouts.md" },
+      { "Zenodo Records" = "api/catalogue/zenodo.md" },
     ] },
     { "Population Synthesis" = "api/synthesis/index.md" },
     { "Transforms" = [
@@ -160,6 +161,7 @@ nav = [
       { "Simulator Base" = "api/simulators/simulator.md" },
       { "CBC Simulators" = "api/simulators/cbc.md" },
       { "Burst Populations" = "api/simulators/burst.md" },
+      { "Catalogue Populations" = "api/simulators/catalogue.md" },
     ] },
     { "Utilities" = [
       { "Overview" = "api/utils/index.md" },

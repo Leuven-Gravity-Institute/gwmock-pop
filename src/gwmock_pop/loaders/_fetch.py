@@ -266,11 +266,11 @@ def _pinned_cache_suffix(url: str, filename: str | None) -> str:
         URL path.
     """
     if filename:
-        return Path(filename).suffix.lower()
+        return _payload_suffix(filename)
     query = urlparse(url).query
     for key, value in (item.split("=", 1) for item in query.split("&") if "=" in item):
         if key == "call_file" and value:
-            suffix = Path(value).suffix.lower()
+            suffix = _payload_suffix(value)
             if suffix:
                 return suffix
     return _infer_cache_suffix(url)
@@ -392,8 +392,21 @@ def _infer_cache_suffix(url: str) -> str:
     Returns:
         The inferred cache suffix.
     """
-    suffix = Path(urlparse(url).path).suffix.lower()
-    return suffix or ".download"
+    return _payload_suffix(urlparse(url).path) or ".download"
+
+
+def _payload_suffix(name: str) -> str:
+    """Return the suffix a cached copy of the file *name* keeps, which is never the metadata file's.
+
+    Args:
+        name: The name of the remote file.
+
+    Returns:
+        The lowercase suffix, empty when there is none, and ``.download`` for ``.json``: the metadata of
+        a cached file is written beside it under the same key with that suffix, and would overwrite it.
+    """
+    suffix = Path(name).suffix.lower()
+    return ".download" if suffix == ".json" else suffix
 
 
 def _build_request_headers(

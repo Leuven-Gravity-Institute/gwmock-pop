@@ -82,6 +82,28 @@ def test_pinned_fetch_downloads_and_verifies(monkeypatch: pytest.MonkeyPatch, tm
     assert cached.path == result.path
 
 
+@pytest.mark.parametrize("name", ["injections.json", "INJECTIONS.JSON"])
+def test_a_file_published_as_json_is_not_overwritten_by_its_metadata(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, name: str
+) -> None:
+    """The cached bytes stay the published ones when the file has the metadata file's suffix."""
+    payload = _payload()
+    monkeypatch.setattr(_fetch, "urlopen", lambda request, *, timeout: _MockResponse(payload))
+    url = f"https://example.org/{name}"
+
+    by_name = _fetch.resolve_digest_pinned_path(url, sha256=_digest(payload), filename=name, cache_dir=tmp_path)
+    by_query = _fetch.resolve_digest_pinned_path(
+        f"https://example.org/tds/?call_file={name}", sha256=_digest(payload), cache_dir=tmp_path
+    )
+    unpinned = _fetch.resolve_population_path(url, cache_dir=tmp_path)
+
+    assert [result.path.read_bytes() for result in (by_name, by_query, unpinned)] == [payload] * 3
+    again = _fetch.resolve_digest_pinned_path(
+        url, sha256=_digest(payload), filename=name, cache_dir=tmp_path, offline=True
+    )
+    assert again.metadata["cache_hit"] is True
+
+
 def test_pinned_fetch_keys_the_cache_by_digest(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Two pins for one URL keep separate cache entries instead of colliding."""
     first_payload = _payload("first-pin-bytes")
