@@ -145,7 +145,9 @@ population:
   `catalogue: dupletsa2026_bbh`. An entry whose digest is a pinned catalogue's
   is read with the pinned entry, and refused if its record or file differs from
   the pin. Any other file must also give `source_class` and `layout` (and
-  `spin_reference_frequency` when its spins are angles).
+  `spin_reference_frequency`, in Hz, when its spins are angles). Its tides are
+  drawn when it gives both components' deformabilities, and are zero when it
+  gives none; a file giving only one of the two is refused.
 - **One draw, several streams.** The catalogues are drawn in the order listed,
   from one seeded generator, so the list and its order are part of the
   population. To split one draw into streams, list every catalogue of the draw

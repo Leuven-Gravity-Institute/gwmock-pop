@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from gwmock_pop.catalogue.manifest import COBA_CATALOGUES, CatalogueFile
+from gwmock_pop.catalogue.manifest import COBA_CATALOGUES, CatalogueArchive, CatalogueFile
 from gwmock_pop.exceptions import PopulationFetchError
 from gwmock_pop.loaders import FetchResult, resolve_digest_pinned_path
 
@@ -83,7 +83,7 @@ def fetch_catalogue(
     )
     if archive is None:
         return ResolvedCatalogue(catalogue=catalogue, path=fetch_result.path, metadata=fetch_result.metadata)
-    member, cache_hit = _extract_member(fetch_result.path, catalogue, refresh=refresh)
+    member, cache_hit = _extract_member(fetch_result.path, archive, catalogue, refresh=refresh)
     metadata = {
         **fetch_result.metadata,
         "archive_sha256": archive.sha256,
@@ -104,10 +104,14 @@ def _sha256_of(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _extract_member(archive_path: Path, catalogue: CatalogueFile, *, refresh: bool) -> tuple[Path, bool]:
+def _extract_member(
+    archive_path: Path, archive: CatalogueArchive, catalogue: CatalogueFile, *, refresh: bool
+) -> tuple[Path, bool]:
     """Extract *catalogue*'s member from the verified archive, verifying it against its pin.
 
-    The copy is named by the member's digest, so it can only ever hold those bytes.
+    The copy is named by the member's digest and by the archive and path it was extracted from, so a
+    copy found there is this member's. Were it named by the digest alone, an entry giving one member's
+    path with another's digest would be refused or accepted depending on what is already cached.
 
     Returns:
         The extracted file, and whether a verified copy was already there.
@@ -115,7 +119,8 @@ def _extract_member(archive_path: Path, catalogue: CatalogueFile, *, refresh: bo
     Raises:
         PopulationFetchError: If the archive lacks the member, or the member does not match its pin.
     """
-    target = archive_path.with_name(f"{catalogue.sha256}{Path(catalogue.filename).suffix}")
+    origin = hashlib.sha256(f"{archive.sha256}/{catalogue.filename}".encode()).hexdigest()[:16]
+    target = archive_path.with_name(f"{catalogue.sha256}-{origin}{Path(catalogue.filename).suffix}")
     if (
         not refresh
         and target.is_file()

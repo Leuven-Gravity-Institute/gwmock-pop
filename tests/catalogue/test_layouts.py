@@ -187,6 +187,53 @@ def test_gwfast_rows_keep_stored_components_and_convert_angles_and_polar_sky(tmp
     np.testing.assert_allclose(out["chi2y"], expected[5], rtol=1e-12, atol=1e-15)
 
 
+def _gwfast_columns(rng, **extra):
+    names = ("chi1x", "chi1y", "chi1z", "chi2x", "chi2y", "chi2z")
+    positive = ("m1_src", "m2_src", "z", "dL", "psi", "Phicoal", "ra", "dec", "iota")
+    return {
+        **{name: rng.uniform(1.0, 1.5, N) for name in positive},
+        **{name: rng.uniform(-0.1, 0.1, N) for name in names},
+        **{name: rng.uniform(100.0, 800.0, N) for name in extra.get("tides", ())},
+    }
+
+
+def test_gwfast_tides_are_read_as_stored(tmp_path):
+    """Lambda1 and Lambda2 reach the draw's columns; a file without tides gives neither."""
+    columns = _gwfast_columns(np.random.default_rng(9), tides=("Lambda1", "Lambda2"))
+    _write_flat(tmp_path / "bns.h5", columns)
+    out = read_layout(tmp_path / "bns.h5", "gwfast")
+    np.testing.assert_array_equal(out["Lambda1"], columns["Lambda1"])
+    np.testing.assert_array_equal(out["Lambda2"], columns["Lambda2"])
+
+    _write_flat(tmp_path / "bbh.h5", _gwfast_columns(np.random.default_rng(9)))
+    assert not {"Lambda1", "Lambda2"} & set(read_layout(tmp_path / "bbh.h5", "gwfast"))
+
+
+@pytest.mark.parametrize(
+    ("tides", "message"),
+    [
+        (("Lambda1",), r"bns\.h5 is missing required columns: Lambda2"),
+        (("Lambda2",), r"bns\.h5 is missing required columns: Lambda1"),
+        (("LambdaTilde", "deltaLambda"), r"bns\.h5 gives its tides as LambdaTilde, deltaLambda"),
+    ],
+)
+def test_gwfast_tides_the_draw_cannot_use_are_refused(tmp_path, tides, message):
+    """Tides that cannot become Lambda1 and Lambda2 are refused, not drawn as zero."""
+    _write_flat(tmp_path / "bns.h5", _gwfast_columns(np.random.default_rng(10), tides=tides))
+    with pytest.raises(PopulationValidationError, match=message):
+        read_layout(tmp_path / "bns.h5", "gwfast")
+
+
+@pytest.mark.parametrize("missing", ["lambda_1", "lambda_2"])
+def test_gwfish_tides_need_both_components(tmp_path, missing):
+    """A gwfish frame with one deformability is refused, naming the other."""
+    columns = _bns_frame(np.random.default_rng(11))
+    columns.pop(missing)
+    _write_pandas_frame(tmp_path / "bns.hdf5", columns)
+    with pytest.raises(PopulationValidationError, match=f"missing required columns: {missing}"):
+        read_layout(tmp_path / "bns.hdf5", "gwfish_pandas")
+
+
 def test_a_missing_column_is_named(tmp_path):
     """A missing column is named."""
     columns = _bns_frame(np.random.default_rng(5))
@@ -282,6 +329,21 @@ def test_a_member_that_differs_from_its_pin_is_refused(archived):
         source.fetch_catalogue(tampered)
     with pytest.raises(PopulationFetchError, match="no member"):
         source.fetch_catalogue(replace(entries[0], filename="injections/missing.hdf5"))
+
+
+def test_a_member_named_with_another_member_s_digest_is_refused_whatever_is_cached(archived):
+    """Whether the other member was extracted before must not decide if the entry is accepted."""
+    entries, cache = archived
+    bns = entries[0]
+    with zipfile.ZipFile(cache / "archive.zip", "a") as bundle:
+        bundle.writestr("injections/other.hdf5", b"\0" * bns.size_bytes)
+    wrong = replace(bns, filename="injections/other.hdf5")
+    with pytest.raises(PopulationFetchError, match=r"injections/other\.hdf5 .*refusing it"):
+        source.fetch_catalogue(wrong)
+    source.fetch_catalogue(bns)
+    with pytest.raises(PopulationFetchError, match=r"injections/other\.hdf5 .*refusing it"):
+        source.fetch_catalogue(wrong)
+    assert source.fetch_catalogue(bns).metadata["cache_hit"] is True
 
 
 def test_a_draw_reads_the_archived_catalogues(archived):

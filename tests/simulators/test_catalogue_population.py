@@ -541,6 +541,77 @@ def test_an_unpinned_file_in_another_layout_is_read_with_its_columns(tmp_path, s
     assert np.all(result["coa_time"] >= START)
 
 
+def test_an_unpinned_gwfast_file_is_drawn_with_its_tides(tmp_path, server):
+    """Every drawn row carries the tides of the catalogue row it came from."""
+    from tests.catalogue.test_layouts import _gwfast_columns, _write_flat
+
+    columns = _gwfast_columns(np.random.default_rng(12), tides=("Lambda1", "Lambda2"))
+    _write_flat(tmp_path / "flat.h5", columns)
+    data = (tmp_path / "flat.h5").read_bytes()
+    server.publish("2001", "flat.h5", data)
+    entry = {"record": "2001", "file": "flat.h5", "sha256": _sha256(data), "source_class": "BNS", "layout": "gwfast"}
+    result = CataloguePopulation(
+        start_time=START,
+        end_time=START + 0.25 * 365.25 * 86_400.0,
+        seed=3,
+        catalogues=[entry],
+        source_type="bns",
+        cache_dir=tmp_path / "cache",
+    ).simulate()
+    row_of = {distance: row for row, distance in enumerate(columns["dL"] * 1000.0)}
+    rows = [row_of[distance] for distance in result["distance"]]
+    assert rows
+    np.testing.assert_array_equal(result["lambda_1"], columns["Lambda1"][rows])
+    np.testing.assert_array_equal(result["lambda_2"], columns["Lambda2"][rows])
+
+
+@pytest.mark.parametrize("name", ["Lambda1", "Lambda2"])
+def test_a_file_giving_one_component_s_tides_is_refused(tmp_path, server, name):
+    """In the default layout too, one deformability alone is refused, not drawn with the other as zero."""
+    rng = np.random.default_rng(13)
+    write_catalogue(
+        tmp_path / "bns.h5",
+        mass_1=rng.uniform(1.5, 2.0, 100),
+        mass_2=rng.uniform(1.1, 1.5, 100),
+        redshift=rng.uniform(0.01, 3.0, 100),
+        extra={name: rng.uniform(100.0, 800.0, 100)},
+    )
+    data = (tmp_path / "bns.h5").read_bytes()
+    server.publish("2002", "bns.h5", data)
+    entry = {"record": "2002", "file": "bns.h5", "sha256": _sha256(data), "source_class": "BNS"}
+    population = CataloguePopulation(
+        start_time=START,
+        end_time=START + SPAN,
+        seed=3,
+        catalogues=[entry],
+        source_type="bns",
+        cache_dir=tmp_path / "cache",
+    )
+    with pytest.raises(PopulationValidationError, match=f"gives {name} alone"):
+        population.simulate()
+
+
+def test_the_metadata_tells_spin_reference_frequencies_apart(published):
+    """Two configurations differing only in the frequency spin angles are read at differ in metadata."""
+    entries, cache = published
+    recorded = [
+        _population(
+            entries, cache, catalogues=[{**entries["pbh"], "spin_reference_frequency": value}], classes=None
+        ).metadata["catalogues"][0]["spin_reference_frequency"]
+        for value in (2, 20.0, None)
+    ]
+    assert recorded == [2.0, 20.0, None]
+
+
+@pytest.mark.parametrize("value", ["2 Hz", "", 0, -2.0, float("nan"), float("inf"), True, [2.0]])
+def test_an_unusable_spin_reference_frequency_is_refused_naming_the_catalogue(published, value):
+    """An unusable spin reference frequency is refused when the configuration is read."""
+    entries, cache = published
+    wrong = {**entries["pbh"], "spin_reference_frequency": value}
+    with pytest.raises(PopulationValidationError, match=r"Catalogue 0 \(Zenodo 1002 PBH\.h5\): 'spin_reference"):
+        _population(entries, cache, catalogues=[wrong], classes=None)
+
+
 def test_offline_with_nothing_cached_is_refused_when_read(published, server):
     """With downloads disabled, an uncached catalogue that is not pinned cannot be checked, so it is refused."""
     entries, cache = published

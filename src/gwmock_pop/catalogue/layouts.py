@@ -26,6 +26,7 @@ Layouts:
     ``dL`` in Gpc, ``psi``, ``Phicoal``, a sky position as ``ra``/``dec`` or as ``theta``/``phi``
     (polar angle and azimuth), and either Cartesian spins ``chi1x`` ... ``chi2z`` with ``iota`` or
     spin angles ``chi1``, ``chi2``, ``tilt1``, ``tilt2``, ``phi12``, ``phiJL`` with ``thetaJN``.
+    Tides are read from ``Lambda1`` and ``Lambda2`` where the file gives them.
 
 Spin angles are converted to Cartesian components and the inclination by
 :func:`gwmock_pop.catalogue.spins.spin_angles_to_components` -- LALSimulation's conversion --
@@ -58,6 +59,23 @@ def _require(columns: dict[str, np.ndarray], names: tuple[str, ...], path: Path)
     missing = [name for name in names if name not in columns]
     if missing:
         raise PopulationValidationError(f"Catalogue {path} is missing required columns: {', '.join(missing)}.")
+
+
+def _tides(raw: dict[str, np.ndarray], names: tuple[str, str], path: Path) -> dict[str, np.ndarray]:
+    """Return the file's tidal deformabilities as the draw's columns, or nothing when it gives none.
+
+    A file giving only one of them, or gwfast's combined parameters, is refused: the draw would
+    otherwise emit the missing deformabilities as zero.
+    """
+    combined = [name for name in ("LambdaTilde", "deltaLambda") if name in raw]
+    if any(name in raw for name in names):
+        _require(raw, names, path)
+        return {"Lambda1": raw[names[0]], "Lambda2": raw[names[1]]}
+    if combined:
+        raise PopulationValidationError(
+            f"Catalogue {path} gives its tides as {', '.join(combined)}; the draw needs {names[0]} and {names[1]}."
+        )
+    return {}
 
 
 def _text(value: object) -> str:
@@ -164,8 +182,7 @@ def _gwfish_pandas(path: Path, reference_frequency: float | None) -> dict[str, n
         # spin, J is along L and theta_jn is the inclination.
         _require(raw, ("a_1", "a_2", "theta_jn"), path)
         out.update(chi1z=raw["a_1"], chi2z=raw["a_2"], iota=raw["theta_jn"])
-    if "lambda_1" in raw:
-        out.update(Lambda1=raw["lambda_1"], Lambda2=raw["lambda_2"])
+    out.update(_tides(raw, ("lambda_1", "lambda_2"), path))
     return out
 
 
@@ -204,6 +221,7 @@ def _gwfast(path: Path, reference_frequency: float | None) -> dict[str, np.ndarr
             detector_masses=(raw["m1_src"] * one_plus_z, raw["m2_src"] * one_plus_z),
             reference_frequency=reference_frequency,
         )
+    out.update(_tides(raw, ("Lambda1", "Lambda2"), path))
     return out
 
 

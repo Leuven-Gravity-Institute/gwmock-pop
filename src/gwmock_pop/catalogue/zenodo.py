@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import math
 import os
 import re
 from collections.abc import Mapping
@@ -171,6 +172,20 @@ def _check_sha256(value: object, what: str) -> str:
     if not _SHA256.match(digest):
         raise PopulationValidationError(f"{what}: 'sha256' must be a 64-character hexadecimal SHA-256, got {value!r}.")
     return digest
+
+
+def _check_spin_reference_frequency(value: object, what: str) -> float | None:
+    if value is None:
+        return None
+    try:
+        frequency = math.nan if isinstance(value, bool) else float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        frequency = math.nan
+    if not (math.isfinite(frequency) and frequency > 0.0):
+        raise PopulationValidationError(
+            f"{what}: 'spin_reference_frequency' must be a positive, finite number in Hz, got {value!r}."
+        )
+    return frequency
 
 
 def _cached_size(url: str, sha256: str, filename: str, cache_dir: str | os.PathLike[str] | None) -> int | None:
@@ -331,6 +346,11 @@ def resolve_catalogue_entry(
     if "catalogue" in entry:
         return _pinned_by_name(entry, index)
     fields = _record_fields(entry, index)
+    if "spin_reference_frequency" in entry:
+        frequency = _check_spin_reference_frequency(
+            entry["spin_reference_frequency"], f"Catalogue {index} ({fields.label})"
+        )
+        entry = {**entry, "spin_reference_frequency": frequency}
     pinned = _matching_pin(entry, index, fields)
     if pinned is not None:
         return pinned
@@ -347,7 +367,6 @@ def resolve_catalogue_entry(
             f"Catalogue {index} ({fields.label}): layout {layout!r} is not one gwmock-pop reads; known: "
             f"{', '.join(LAYOUTS)}."
         )
-    spin_reference_frequency = entry.get("spin_reference_frequency")
     fetched_name, fetched_sha256 = fields.archive or (fields.filename, fields.sha256)
     size = _published_size(
         index, fields, fetched_name, fetched_sha256, cache_dir=cache_dir, offline=offline, timeout=timeout
@@ -364,7 +383,7 @@ def resolve_catalogue_entry(
         sha256=fields.sha256,
         size_bytes=size,
         n_rows=0,  # read from the file once it is fetched
-        spin_reference_frequency=None if spin_reference_frequency is None else float(spin_reference_frequency),
+        spin_reference_frequency=entry.get("spin_reference_frequency"),
         layout=layout,
         download_url=None if archive is not None else url,
         record=f"https://zenodo.org/records/{fields.record_id}",

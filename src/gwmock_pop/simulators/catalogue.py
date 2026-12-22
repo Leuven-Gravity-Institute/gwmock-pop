@@ -55,6 +55,11 @@ def _file_columns(path: Path, catalogue: CatalogueFile) -> tuple[int, tuple[str,
     if catalogue.layout == "coba":
         members = hdf5.read(path, members=list(OPTIONAL_COLUMNS)).members
         extras = tuple(name for name in OPTIONAL_COLUMNS if isinstance(members.get(name), hdf5.Dataset))
+        tides = [name for name in ("Lambda1", "Lambda2") if name in extras]
+        if len(tides) == 1:  # the draw would emit the other as zero
+            raise PopulationValidationError(
+                f"Catalogue {path} gives {tides[0]} alone; the draw needs both Lambda1 and Lambda2, or neither."
+            )
         n_rows = read_catalogue_columns(path, ("m1_source",))["m1_source"].shape[0]
         return int(n_rows), extras
     columns = read_layout(path, catalogue.layout, catalogue.spin_reference_frequency)
@@ -185,6 +190,7 @@ class CataloguePopulation:
                 if entry.catalogue.archive is None
                 else {"file": entry.catalogue.archive.filename, "sha256": entry.catalogue.archive.sha256},
                 "layout": entry.catalogue.layout,
+                "spin_reference_frequency": entry.catalogue.spin_reference_frequency,
                 "pinned": entry.complete,
             }
             for entry in self._entries
