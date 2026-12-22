@@ -603,7 +603,23 @@ def test_the_metadata_tells_spin_reference_frequencies_apart(published):
     assert recorded == [2.0, 20.0, None]
 
 
-@pytest.mark.parametrize("value", ["2 Hz", "", 0, -2.0, float("nan"), float("inf"), True, [2.0]])
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2 Hz",
+        "",
+        "2.0",
+        0,
+        -2.0,
+        float("nan"),
+        float("inf"),
+        True,
+        np.bool_(True),
+        [2.0],
+        np.array(2.0),
+        pytest.param(10**400, id="too large for a float"),
+    ],
+)
 def test_an_unusable_spin_reference_frequency_is_refused_naming_the_catalogue(published, value):
     """An unusable spin reference frequency is refused when the configuration is read."""
     entries, cache = published

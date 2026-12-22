@@ -28,6 +28,7 @@ import os
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
+from numbers import Real
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
@@ -178,8 +179,8 @@ def _check_spin_reference_frequency(value: object, what: str) -> float | None:
     if value is None:
         return None
     try:
-        frequency = math.nan if isinstance(value, bool) else float(value)  # type: ignore[arg-type]
-    except (TypeError, ValueError):
+        frequency = float(value) if isinstance(value, Real) and not isinstance(value, bool) else math.nan
+    except OverflowError:
         frequency = math.nan
     if not (math.isfinite(frequency) and frequency > 0.0):
         raise PopulationValidationError(
