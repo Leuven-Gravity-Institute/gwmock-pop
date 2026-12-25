@@ -46,7 +46,7 @@ dev = [
   # For the tests that check against SciPy's distributions, integrators and splines. jax 0.12.2 no
   # longer brings it in.
   "scipy>=1.18.1",
-  "hypothesis>=6.177.1",
+  "hypothesis>=6.177.3",
   "prek>=0.6.2",
   "pytest-cov>=7.1.0",
   "pytest-mock>=3.17.0",
