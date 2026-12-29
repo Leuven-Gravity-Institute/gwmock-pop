@@ -20,6 +20,7 @@ from gwmock_pop.provenance import (
     run_metadata,
     source_code_provenance,
 )
+from gwmock_pop.simulators.graph import GraphSimulator
 
 _FIXED_TIME = datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
 
@@ -192,6 +193,16 @@ class TestBuildProvenanceRecord:
 
         assert record["catalogue"]["source_type"] == "bns"
         assert "source_type" not in record["origin"]
+
+    def test_a_simulator_without_a_source_type_records_none(self) -> None:
+        """Asking a graph simulator for an unset source type raises; its record says there is none."""
+        simulator = GraphSimulator(config=_graph_config())
+        with pytest.raises(RuntimeError, match="not configured"):
+            _ = simulator.source_type
+
+        record = simulator.build_provenance_record(n_samples=1, file_format="csv")
+
+        assert record["catalogue"]["source_type"] is None
 
     def test_graph_origin_hashes_the_configuration_it_records(self) -> None:
         """The digest is derived from the stored configuration, not a second copy."""

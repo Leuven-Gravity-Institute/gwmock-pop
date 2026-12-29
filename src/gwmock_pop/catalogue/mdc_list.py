@@ -53,7 +53,7 @@ import platform
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -727,7 +727,26 @@ def _angles_from_uniforms(draws: np.ndarray) -> dict[str, np.ndarray]:
     }
 
 
-def _segment_range(start_time: np.ndarray, end_time: np.ndarray, settings: MdcListSettings) -> dict[str, np.ndarray]:
+class _DataSpan(Protocol):
+    """The settings that place the data segments; every list's settings have them."""
+
+    @property
+    def start_time(self) -> float:
+        """GPS time of the start of the data, in seconds."""
+        ...
+
+    @property
+    def segment_duration(self) -> float:
+        """Duration of one data segment, in seconds."""
+        ...
+
+    @property
+    def n_segments(self) -> int:
+        """Number of data segments."""
+        ...
+
+
+def _segment_range(start_time: np.ndarray, end_time: np.ndarray, settings: _DataSpan) -> dict[str, np.ndarray]:
     """Return the data segments each signal overlaps, padded after its end.
 
     Returns:

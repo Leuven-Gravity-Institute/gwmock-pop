@@ -32,8 +32,8 @@
         "lines": 100.0
     },
     "src/gwmock_pop/catalogue/layouts.py": {
-        "branches": 85.71,
-        "lines": 95.34
+        "branches": 90.0,
+        "lines": 96.59
     },
     "src/gwmock_pop/catalogue/manifest.py": {
         "branches": 100.0,
@@ -41,11 +41,11 @@
     },
     "src/gwmock_pop/catalogue/mdc_list.py": {
         "branches": 94.11,
-        "lines": 98.63
+        "lines": 98.67
     },
     "src/gwmock_pop/catalogue/population.py": {
         "branches": 92.0,
-        "lines": 97.66
+        "lines": 97.67
     },
     "src/gwmock_pop/catalogue/source.py": {
         "branches": 91.66,
@@ -165,7 +165,7 @@
     },
     "src/gwmock_pop/cosmology/flat_lambda_cdm.py": {
         "branches": 66.66,
-        "lines": 96.0
+        "lines": 96.07
     },
     "src/gwmock_pop/distributions/__init__.py": {
         "branches": 100.0,
@@ -292,8 +292,8 @@
         "lines": 100.0
     },
     "src/gwmock_pop/provenance/io.py": {
-        "branches": 92.85,
-        "lines": 98.27
+        "branches": 93.75,
+        "lines": 98.33
     },
     "src/gwmock_pop/provenance/record.py": {
         "branches": 57.89,
@@ -336,8 +336,8 @@
         "lines": 100.0
     },
     "src/gwmock_pop/samplers/planck_tapered_conditional_ratio_power_law.py": {
-        "branches": 75.0,
-        "lines": 85.71
+        "branches": 100.0,
+        "lines": 100.0
     },
     "src/gwmock_pop/samplers/power_law_plus_peak.py": {
         "branches": 50.0,
@@ -380,8 +380,8 @@
         "lines": 97.22
     },
     "src/gwmock_pop/simulators/graph.py": {
-        "branches": 94.64,
-        "lines": 98.61
+        "branches": 96.42,
+        "lines": 99.3
     },
     "src/gwmock_pop/simulators/mixture.py": {
         "branches": 68.75,

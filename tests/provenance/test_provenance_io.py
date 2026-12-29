@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from gwmock_data import hdf5
 
 try:
     import h5py
@@ -25,7 +26,7 @@ from gwmock_pop.provenance import (
     read_provenance,
     write_provenance_sidecar,
 )
-from gwmock_pop.provenance.io import _is_hdf5
+from gwmock_pop.provenance.io import _is_hdf5, write_hdf5_provenance
 
 _RECORD = {"schema_version": "1.0", "catalogue": {"n_samples": 2}, "note": "a record"}
 
@@ -65,6 +66,13 @@ class TestEncodeProvenance:
 
 class TestHdf5Provenance:
     """Tests for records embedded in HDF5 catalogues."""
+
+    def test_a_column_with_the_name_of_the_record_group_is_refused(self) -> None:
+        """A catalogue with a column called ``metadata`` leaves no place for the record, and the error says so."""
+        root = hdf5.Group(members={HDF5_METADATA_GROUP: hdf5.Dataset(np.ones(2))})
+
+        with pytest.raises(TypeError, match="dataset called 'metadata'"):
+            write_hdf5_provenance(root, _RECORD)
 
     @pytest.mark.requires_h5py
     def test_writes_a_metadata_group_beside_the_data(self, tmp_path: Path) -> None:

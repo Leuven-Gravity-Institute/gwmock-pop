@@ -40,11 +40,10 @@ def planck_tapered_conditional_ratio_power_law(  # noqa: PLR0913, PLR0917
     """
     # Handle array denominators by generating samples for each element
     denominator_shape = jnp.shape(denominator)
-    is_array = len(denominator_shape) > 0 and denominator_shape[0] > 0
+    n_denom = denominator_shape[0] if denominator_shape else 0
 
-    if is_array:
+    if n_denom > 0:
         # Denominator is an array - generate one sample per element
-        n_denom = denominator_shape[0]
         keys = jax.random.split(key, n_denom)
         samples_list = []
         for _i, (d, k) in enumerate(zip(denominator, keys, strict=True)):

@@ -11,7 +11,7 @@ from gwmock_pop.protocols import GWPopSimulator
 from gwmock_pop.simulators.simulator import Simulator
 
 if TYPE_CHECKING:
-    from jax import Array
+    from gwmock_pop.protocols.simulator import PopulationArray
 
 
 class PoissonEventSampler(RandomMixin, Simulator):
@@ -70,7 +70,7 @@ class PoissonEventSampler(RandomMixin, Simulator):
         *,
         seed: int | None = None,
         **kwargs: Any,
-    ) -> Mapping[str, Array]:
+    ) -> Mapping[str, PopulationArray]:
         """Draw a Poisson event count, then delegate sample generation.
 
         ``n_samples`` is accepted for protocol compatibility but ignored because

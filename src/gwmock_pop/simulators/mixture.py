@@ -13,6 +13,8 @@ from gwmock_pop.simulators.simulator import Simulator
 if TYPE_CHECKING:
     from jax import Array
 
+    from gwmock_pop.protocols.simulator import PopulationArray
+
 
 class MixtureSimulator(RandomMixin, Simulator):
     """Draw samples from a weighted mixture of ``GWPopSimulator`` components."""
@@ -117,7 +119,7 @@ class MixtureSimulator(RandomMixin, Simulator):
         inverse_indices = jnp.argsort(sorted_indices)
         component_seed_keys = jax.random.split(component_seed_key, len(self._simulators))
 
-        component_samples: list[Mapping[str, Array]] = []
+        component_samples: list[Mapping[str, PopulationArray]] = []
         for index, simulator in enumerate(self._simulators):
             count = int(jnp.sum(assignments == index))
             if count == 0:

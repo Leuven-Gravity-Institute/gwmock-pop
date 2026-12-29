@@ -285,12 +285,13 @@ def read_catalogue_columns(
     """
     catalogue_path = Path(path)
     stored = hdf5.read(catalogue_path, members=columns).members
-    missing = [name for name in columns if not isinstance(stored.get(name), hdf5.Dataset)]
+    datasets = {name: member for name, member in stored.items() if isinstance(member, hdf5.Dataset)}
+    missing = [name for name in columns if name not in datasets]
     if missing:
         raise PopulationValidationError(
             f"Catalogue {catalogue_path} is missing required columns: {', '.join(missing)}."
         )
-    read_columns = {name: np.asarray(stored[name].data) for name in columns}
+    read_columns = {name: np.asarray(datasets[name].data) for name in columns}
     _require_aligned_columns(catalogue_path, read_columns)
     return read_columns
 

@@ -427,7 +427,7 @@ def _build_request_headers(
     """
     headers: dict[str, str] = {}
     if credentials is not None:
-        raw_headers: Mapping[str, str]
+        raw_headers: Mapping[str, object]
         if "headers" in credentials:
             nested_headers = credentials["headers"]
             if not isinstance(nested_headers, Mapping):

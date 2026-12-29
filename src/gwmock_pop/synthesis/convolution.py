@@ -63,6 +63,7 @@ from __future__ import annotations
 
 import functools
 from dataclasses import dataclass
+from typing import overload
 
 import jax.numpy as jnp
 import numpy as np
@@ -163,7 +164,13 @@ class CosmicHistory:
         """
         return 0.01 * (1.0 + redshift) ** 2.6 / (1.0 + ((1.0 + redshift) / 3.2) ** 6.2)
 
-    def mean_log_metallicity(self, redshift: np.ndarray) -> np.ndarray:
+    @overload
+    def mean_log_metallicity(self, redshift: float) -> float: ...
+
+    @overload
+    def mean_log_metallicity(self, redshift: np.ndarray) -> np.ndarray: ...
+
+    def mean_log_metallicity(self, redshift: np.ndarray | float) -> np.ndarray | float:
         """Mean of the normal in log10(Z / Zsun) at a redshift, with cosmoRate's shift.
 
         Args:
@@ -343,7 +350,7 @@ def _bin_volumes(edges: np.ndarray, history: CosmicHistory) -> np.ndarray:
     """Integral of dV_c/dz / (1 + z) over each bin, in Gpc^3."""
     fine = _fine_grid(edges)
     density = _observed_rate_density(fine.ravel(), history).reshape(fine.shape)
-    return np.trapezoid(density[:, ::-1], fine[:, ::-1], axis=1)
+    return np.asarray(np.trapezoid(density[:, ::-1], fine[:, ::-1], axis=1))
 
 
 def _lookback_bin(lookback: np.ndarray, lookback_edges: np.ndarray) -> np.ndarray:

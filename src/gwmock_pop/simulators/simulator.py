@@ -15,7 +15,7 @@ from gwmock_pop.loaders.file_loader import infer_population_file_format, write_p
 from gwmock_pop.provenance import build_provenance_record, run_metadata, simulator_origin
 
 if TYPE_CHECKING:
-    from jax import Array
+    from gwmock_pop.protocols.simulator import PopulationArray
 
 
 class Simulator(ABC):
@@ -29,7 +29,7 @@ class Simulator(ABC):
             **kwargs: Keyword arguments.
         """
         self.graph = nx.DiGraph()
-        self._last_data: Mapping[str, Array] | Array | None = None
+        self._last_data: Mapping[str, PopulationArray] | PopulationArray | None = None
         self._node_funcs: dict[str, Callable] = {}
         self._node_depends: dict[str, list[str]] = {}
 
@@ -83,7 +83,7 @@ class Simulator(ABC):
         return decorator
 
     @abstractmethod
-    def _simulate_impl(self, *args: object, **kwargs: object) -> Mapping[str, Array]:
+    def _simulate_impl(self, *args: Any, **kwargs: Any) -> Mapping[str, PopulationArray]:
         """Implement simulation for subclass.
 
         Args:
@@ -95,7 +95,7 @@ class Simulator(ABC):
 
         """
 
-    def simulate(self, *args: object, **kwargs: object) -> Mapping[str, Array]:
+    def simulate(self, *args: object, **kwargs: object) -> Mapping[str, PopulationArray]:
         """Simulate a population of sources.
 
         Args:
@@ -111,7 +111,7 @@ class Simulator(ABC):
         self._last_data = result
         return result
 
-    def __call__(self, *args: object, **kwargs: object) -> Mapping[str, Array]:
+    def __call__(self, *args: object, **kwargs: object) -> Mapping[str, PopulationArray]:
         """Call simulate() with n_samples.
 
         Args:
@@ -128,7 +128,7 @@ class Simulator(ABC):
         self,
         output_path: str | Path,
         *,
-        data: Mapping[str, Array] | None = None,
+        data: Mapping[str, PopulationArray] | None = None,
         provenance: Mapping[str, Any] | None = None,
         compression: str | None = None,
     ) -> None:
@@ -216,8 +216,8 @@ class Simulator(ABC):
             The simulator's source type when it has one.
         """
         try:
-            return self.source_type  # ty:ignore[unresolved-attribute]
-        except (AttributeError, RuntimeError, ValueError):
+            return getattr(self, "source_type", None)
+        except (RuntimeError, ValueError):
             return None
 
     def _provenance_origin(self) -> dict[str, Any]:
@@ -242,7 +242,7 @@ class Simulator(ABC):
         seed_source = "library" if rng_manager.requested_seed is not None else "drawn"
         return run_metadata(name=None, seed=rng_manager.resolved_seed, seed_source=seed_source)
 
-    def _validate_output(self, result: Mapping[str, Array]) -> None:
+    def _validate_output(self, result: Mapping[str, PopulationArray]) -> None:
         """Validate the output of simulate().
 
         Args:
