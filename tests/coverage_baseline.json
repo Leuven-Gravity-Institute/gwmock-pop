@@ -1,0 +1,450 @@
+{
+    "src/gwmock_pop/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/__main__.py": {
+        "branches": 50.0,
+        "lines": 50.0
+    },
+    "src/gwmock_pop/_precision.py": {
+        "branches": 50.0,
+        "lines": 82.35
+    },
+    "src/gwmock_pop/api/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/api/parameters/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/catalogue/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/catalogue/composition.py": {
+        "branches": 91.3,
+        "lines": 98.15
+    },
+    "src/gwmock_pop/catalogue/imbh_list.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/catalogue/layouts.py": {
+        "branches": 85.71,
+        "lines": 95.34
+    },
+    "src/gwmock_pop/catalogue/manifest.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/catalogue/mdc_list.py": {
+        "branches": 94.11,
+        "lines": 98.63
+    },
+    "src/gwmock_pop/catalogue/population.py": {
+        "branches": 92.0,
+        "lines": 97.66
+    },
+    "src/gwmock_pop/catalogue/source.py": {
+        "branches": 91.66,
+        "lines": 89.06
+    },
+    "src/gwmock_pop/catalogue/spins.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/catalogue/zenodo.py": {
+        "branches": 82.89,
+        "lines": 94.24
+    },
+    "src/gwmock_pop/cli/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/cli/catalogue.py": {
+        "branches": 82.14,
+        "lines": 96.49
+    },
+    "src/gwmock_pop/cli/common.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/cli/convert.py": {
+        "branches": 66.66,
+        "lines": 81.6
+    },
+    "src/gwmock_pop/cli/inspect.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/cli/list.py": {
+        "branches": 100.0,
+        "lines": 93.87
+    },
+    "src/gwmock_pop/cli/main.py": {
+        "branches": 75.0,
+        "lines": 95.34
+    },
+    "src/gwmock_pop/cli/simulate.py": {
+        "branches": 100.0,
+        "lines": 91.42
+    },
+    "src/gwmock_pop/cli/validate.py": {
+        "branches": 100.0,
+        "lines": 85.0
+    },
+    "src/gwmock_pop/coercion.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/advanced.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/cosmology.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/logging.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/main.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/output.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/population.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/post_processing.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/run.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/selection.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/config/simulation.py": {
+        "branches": 78.57,
+        "lines": 93.1
+    },
+    "src/gwmock_pop/configs/__init__.py": {
+        "branches": 87.5,
+        "lines": 95.45
+    },
+    "src/gwmock_pop/constants/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/conversion/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/conversion/cbc.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/cosmology/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/cosmology/flat_lambda_cdm.py": {
+        "branches": 66.66,
+        "lines": 96.0
+    },
+    "src/gwmock_pop/distributions/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/distributions/broken_power_law.py": {
+        "branches": 100.0,
+        "lines": 77.77
+    },
+    "src/gwmock_pop/distributions/madau_dickinson.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/distributions/mass_ratio_pairing.py": {
+        "branches": 0.0,
+        "lines": 21.62
+    },
+    "src/gwmock_pop/distributions/planck_tapered_broken_power_law_plus_two_peaks.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/distributions/planck_tapered_conditional_ratio_power_law.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/distributions/power_law_plus_peak.py": {
+        "branches": 25.0,
+        "lines": 59.01
+    },
+    "src/gwmock_pop/distributions/smoothing.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/eos.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/exceptions.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/graph/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/graph/build.py": {
+        "branches": 94.44,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/graph/generic.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/graph/sampler.py": {
+        "branches": 92.85,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/graph/transform.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/graph/validation.py": {
+        "branches": 73.13,
+        "lines": 86.37
+    },
+    "src/gwmock_pop/integrators/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/integrators/trapezoid.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/loaders/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/loaders/_fetch.py": {
+        "branches": 57.81,
+        "lines": 73.61
+    },
+    "src/gwmock_pop/loaders/_validate.py": {
+        "branches": 73.68,
+        "lines": 83.95
+    },
+    "src/gwmock_pop/loaders/file_loader.py": {
+        "branches": 84.28,
+        "lines": 94.31
+    },
+    "src/gwmock_pop/mixins/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/mixins/random.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/parameters/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/parameters/bbh.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/protocols/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/protocols/loader.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/protocols/simulator.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/provenance/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/provenance/configuration.py": {
+        "branches": 75.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/provenance/io.py": {
+        "branches": 92.85,
+        "lines": 98.27
+    },
+    "src/gwmock_pop/provenance/record.py": {
+        "branches": 57.89,
+        "lines": 83.56
+    },
+    "src/gwmock_pop/provenance/replay.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/rng/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/rng/rng.py": {
+        "branches": 50.0,
+        "lines": 87.14
+    },
+    "src/gwmock_pop/samplers/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/samplers/joint_uniform_mass_pair.py": {
+        "branches": 72.22,
+        "lines": 85.36
+    },
+    "src/gwmock_pop/samplers/log_uniform.py": {
+        "branches": 50.0,
+        "lines": 76.92
+    },
+    "src/gwmock_pop/samplers/madau_dickinson_redshift.py": {
+        "branches": 83.33,
+        "lines": 95.23
+    },
+    "src/gwmock_pop/samplers/mass_ratio_pairing.py": {
+        "branches": 75.0,
+        "lines": 92.0
+    },
+    "src/gwmock_pop/samplers/planck_tapered_broken_power_law_plus_two_peaks.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/samplers/planck_tapered_conditional_ratio_power_law.py": {
+        "branches": 75.0,
+        "lines": 85.71
+    },
+    "src/gwmock_pop/samplers/power_law_plus_peak.py": {
+        "branches": 50.0,
+        "lines": 96.66
+    },
+    "src/gwmock_pop/samplers/uniform.py": {
+        "branches": 50.0,
+        "lines": 77.77
+    },
+    "src/gwmock_pop/samplers/uniform_comoving_volume_distance.py": {
+        "branches": 60.0,
+        "lines": 83.33
+    },
+    "src/gwmock_pop/simulators/__init__.py": {
+        "branches": 50.0,
+        "lines": 90.0
+    },
+    "src/gwmock_pop/simulators/_graph_config.py": {
+        "branches": 96.15,
+        "lines": 98.46
+    },
+    "src/gwmock_pop/simulators/bbh/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/simulators/bbh/base.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/simulators/burst.py": {
+        "branches": 100.0,
+        "lines": 99.18
+    },
+    "src/gwmock_pop/simulators/catalogue.py": {
+        "branches": 90.62,
+        "lines": 95.41
+    },
+    "src/gwmock_pop/simulators/cbc.py": {
+        "branches": 100.0,
+        "lines": 97.22
+    },
+    "src/gwmock_pop/simulators/graph.py": {
+        "branches": 94.64,
+        "lines": 98.61
+    },
+    "src/gwmock_pop/simulators/mixture.py": {
+        "branches": 68.75,
+        "lines": 85.33
+    },
+    "src/gwmock_pop/simulators/poisson_event.py": {
+        "branches": 70.0,
+        "lines": 92.85
+    },
+    "src/gwmock_pop/simulators/simulator.py": {
+        "branches": 90.9,
+        "lines": 97.75
+    },
+    "src/gwmock_pop/synthesis/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/synthesis/catalogue.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/synthesis/convolution.py": {
+        "branches": 95.83,
+        "lines": 99.43
+    },
+    "src/gwmock_pop/synthesis/iorio2023.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/transforms/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/transforms/basic.py": {
+        "branches": 64.28,
+        "lines": 86.66
+    },
+    "src/gwmock_pop/transforms/eos.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/utils/__init__.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/utils/import_utils.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/utils/log.py": {
+        "branches": 100.0,
+        "lines": 100.0
+    },
+    "src/gwmock_pop/utils/yaml.py": {
+        "branches": 94.44,
+        "lines": 98.0
+    },
+    "src/gwmock_pop/validation.py": {
+        "branches": 94.44,
+        "lines": 97.01
+    },
+    "src/gwmock_pop/version.py": {
+        "branches": 100.0,
+        "lines": 66.66
+    }
+}
