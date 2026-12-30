@@ -92,6 +92,22 @@ submitting a pull request—this guide will help you get started.
     A surviving mutant is a change to the source that no test noticed. Either add the test that
     catches it, or convince yourself the mutant is equivalent to the original.
 
+    Types are checked with [pyright](https://microsoft.github.io/pyright/), in CI for every pull
+    request and by a commit hook:
+
+    ```shell
+    uv run --isolated --frozen --python 3.13 pyright
+    ```
+
+    The command gives the check an environment of its own with Python 3.13, whichever Python you use:
+    h5py has no wheel for Python 3.15 yet, and the check fails where h5py or LALSuite is missing.
+    LALSuite has no wheels for Windows, so there skip the hook with `SKIP=pyright git commit ...` and
+    leave the check to CI.
+
+    Every file must pass pyright's default mode. The files listed under `strict` in `[tool.pyright]`
+    (`pyproject.toml`) must also pass its strict mode. Add new files to that list where they can pass
+    it; taking a file off the list has to be declared (see `suiteguard (spec)` below).
+
     A pull request is also judged by [suiteguard](https://github.com/isaac-cf-wong/suiteguard),
     with the rules and the tests as they are on `main` (`.github/workflows/suiteguard.yml`; settings
     under `[tool.suiteguard]` in `pyproject.toml`). It has three checks:

@@ -53,6 +53,7 @@ dev = [
   "pytest>=9.2.0",
   "pytest-github-actions-annotate-failures>=0.4.3",
   "mutmut>=3.10.0",
+  "pyright==1.1.414",
 ]
 docs = ["zensical>=0.1.8", "mkdocstrings-python>=2.0.12"]
 build = ["hatch>=1.18.2"]
@@ -99,7 +100,7 @@ include_namespace_packages = true
 src = ["src"]
 tests = ["tests"]
 record = "tests/spec_changes.toml"
-settings = ["tool.pytest", "tool.coverage", "tool.ruff"]
+settings = ["tool.pytest", "tool.coverage", "tool.ruff", "tool.pyright"]
 # The first three are the defaults of suiteguard; then the settings of the other linters.
 files = [
   ".pre-commit-config.yaml",
@@ -133,6 +134,69 @@ sync-args = ["--group", "dev"]
 # is a weakening that has to be declared. A new file needs at least `floor` per cent of each.
 baseline = "tests/coverage_baseline.json"
 floor = 95.0
+
+[tool.pyright]
+# Needs the dev group installed: an import of a missing package is an error, and its types are unknown.
+include = ["src/gwmock_pop"]
+pythonVersion = "3.13"       # the oldest supported Python
+# Every file passes the default mode. These pass strict mode too; add new files here where they can pass it.
+strict = [
+  "src/gwmock_pop/__main__.py",
+  "src/gwmock_pop/_precision.py",
+  "src/gwmock_pop/api/__init__.py",
+  "src/gwmock_pop/api/parameters/__init__.py",
+  "src/gwmock_pop/catalogue/__init__.py",
+  "src/gwmock_pop/catalogue/composition.py",
+  "src/gwmock_pop/catalogue/manifest.py",
+  "src/gwmock_pop/catalogue/source.py",
+  "src/gwmock_pop/catalogue/spins.py",
+  "src/gwmock_pop/cli/__init__.py",
+  "src/gwmock_pop/cli/inspect.py",
+  "src/gwmock_pop/cli/list.py",
+  "src/gwmock_pop/cli/main.py",
+  "src/gwmock_pop/cli/validate.py",
+  "src/gwmock_pop/config/__init__.py",
+  "src/gwmock_pop/config/advanced.py",
+  "src/gwmock_pop/config/cosmology.py",
+  "src/gwmock_pop/config/logging.py",
+  "src/gwmock_pop/config/main.py",
+  "src/gwmock_pop/config/output.py",
+  "src/gwmock_pop/config/population.py",
+  "src/gwmock_pop/config/run.py",
+  "src/gwmock_pop/config/simulation.py",
+  "src/gwmock_pop/configs/__init__.py",
+  "src/gwmock_pop/constants/__init__.py",
+  "src/gwmock_pop/conversion/__init__.py",
+  "src/gwmock_pop/cosmology/__init__.py",
+  "src/gwmock_pop/distributions/__init__.py",
+  "src/gwmock_pop/distributions/broken_power_law.py",
+  "src/gwmock_pop/distributions/smoothing.py",
+  "src/gwmock_pop/exceptions.py",
+  "src/gwmock_pop/integrators/__init__.py",
+  "src/gwmock_pop/loaders/_validate.py",
+  "src/gwmock_pop/mixins/__init__.py",
+  "src/gwmock_pop/parameters/__init__.py",
+  "src/gwmock_pop/protocols/__init__.py",
+  "src/gwmock_pop/protocols/loader.py",
+  "src/gwmock_pop/protocols/simulator.py",
+  "src/gwmock_pop/provenance/__init__.py",
+  "src/gwmock_pop/rng/__init__.py",
+  "src/gwmock_pop/samplers/__init__.py",
+  "src/gwmock_pop/samplers/log_uniform.py",
+  "src/gwmock_pop/samplers/planck_tapered_broken_power_law_plus_two_peaks.py",
+  "src/gwmock_pop/samplers/uniform.py",
+  "src/gwmock_pop/simulators/__init__.py",
+  "src/gwmock_pop/simulators/bbh/__init__.py",
+  "src/gwmock_pop/simulators/bbh/base.py",
+  "src/gwmock_pop/simulators/cbc.py",
+  "src/gwmock_pop/synthesis/__init__.py",
+  "src/gwmock_pop/synthesis/iorio2023.py",
+  "src/gwmock_pop/transforms/__init__.py",
+  "src/gwmock_pop/utils/__init__.py",
+  "src/gwmock_pop/utils/import_utils.py",
+  "src/gwmock_pop/utils/log.py",
+  "src/gwmock_pop/version.py",
+]
 
 [tool.pytest.ini_options]
 addopts = "--cov-report xml:coverage.xml --cov src --cov-append -m 'not integration' --cov-report=term-missing"

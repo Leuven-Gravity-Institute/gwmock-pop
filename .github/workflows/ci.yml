@@ -77,3 +77,23 @@ jobs:
                   uv run --no-sync pytest -p no:cacheprovider --noconftest -o
                   addopts= -o pythonpath= tests/test_core_install.py
                   tests/test_import.py tests/test_lazy_jax_import.py
+
+    pyright:
+        # pre-commit.ci cannot run the pyright hook, which needs uv, so the type check runs here.
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+              with:
+                  persist-credentials: false
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+              with:
+                  python-version: '3.13'
+                  enable-cache: 'true'
+
+            - name: Install dependencies
+              run: uv sync --group dev --frozen
+
+            - name: Run pyright
+              run: uv run --no-sync pyright
