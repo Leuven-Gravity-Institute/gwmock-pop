@@ -23,7 +23,7 @@ from gwmock_pop.provenance import run_metadata
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from jax import Array
+    from gwmock_pop.protocols.simulator import PopulationArray
 
 _WRITER = "gwmock_pop.cli.simulate.simulate_command"
 
@@ -31,7 +31,7 @@ _WRITER = "gwmock_pop.cli.simulate.simulate_command"
 def _build_record(
     run: ResolvedRun,
     output: ResolvedOutput,
-    population: Mapping[str, Array],
+    population: Mapping[str, PopulationArray],
     n_samples: int,
 ) -> dict[str, Any]:
     """Describe a simulated catalogue well enough to reconstruct it.

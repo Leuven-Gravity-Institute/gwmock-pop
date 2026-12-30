@@ -16,8 +16,7 @@ from gwmock_pop.provenance.record import GRAPH_SIMULATION
 from gwmock_pop.version import __version__
 
 if TYPE_CHECKING:
-    from jax import Array
-
+    from gwmock_pop.protocols.simulator import PopulationArray
     from gwmock_pop.simulators.graph import GraphSimulator
 
 logger = logging.getLogger("gwmock_pop")
@@ -86,7 +85,7 @@ def reconstruct_run(record: Mapping[str, Any]) -> tuple[GraphSimulator, int]:
     return simulator, int(n_samples)
 
 
-def replay_catalogue(record: Mapping[str, Any]) -> dict[str, Array]:
+def replay_catalogue(record: Mapping[str, Any]) -> dict[str, PopulationArray]:
     """Redraw the catalogue a record describes.
 
     Args:

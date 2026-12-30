@@ -13,6 +13,7 @@ The orientation, sky position and phase are isotropic: ``ra`` and ``Phicoal`` un
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
 import jax.numpy as jnp
@@ -103,4 +104,4 @@ def write_catalogue(path: str | os.PathLike[str], columns: dict[str, np.ndarray]
     """
     root = hdf5.Group(members={name: hdf5.Dataset(values) for name, values in columns.items()})
     write_hdf5_provenance(root, provenance)
-    hdf5.write(root, path)
+    hdf5.write(root, Path(path))

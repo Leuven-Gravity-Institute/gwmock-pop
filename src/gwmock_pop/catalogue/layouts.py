@@ -104,10 +104,14 @@ def read_pandas_fixed_frame(path: Path, key: str = "df") -> dict[str, np.ndarray
     columns: dict[str, np.ndarray] = {}
     block = 0
     while f"block{block}_items" in group.members:
-        names = [_text(name) for name in np.asarray(group.members[f"block{block}_items"].data)]
-        values = np.asarray(group.members[f"block{block}_values"].data)
-        for index, name in enumerate(names):
-            columns[name] = values[:, index]
+        items, values = (group.members.get(f"block{block}_{part}") for part in ("items", "values"))
+        if not isinstance(items, hdf5.Dataset) or not isinstance(values, hdf5.Dataset):
+            raise PopulationValidationError(
+                f"Catalogue {path} holds a pandas frame whose block {block} lacks its items or values dataset."
+            )
+        rows = np.asarray(values.data)
+        for index, name in enumerate(np.asarray(items.data)):
+            columns[_text(name)] = rows[:, index]
         block += 1
     if not columns:
         raise PopulationValidationError(f"Catalogue {path} holds a pandas frame with no column blocks.")

@@ -7,7 +7,7 @@ from typing import Any
 from gwmock_pop.graph.generic import extract_dependencies_from_spec
 
 
-def extract_sampler_dependencies(sampler_spec: dict[str, Any]) -> set[str]:
+def extract_sampler_dependencies(sampler_spec: dict[str, Any] | str) -> set[str]:
     """Extract the dependencies of the sampler.
 
     Args:

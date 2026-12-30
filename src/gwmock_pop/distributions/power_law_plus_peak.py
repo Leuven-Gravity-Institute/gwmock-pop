@@ -11,7 +11,7 @@ _SQRT_TWO = jnp.sqrt(2.0)
 _SQRT_TWO_PI = jnp.sqrt(2.0 * jnp.pi)
 
 
-def _standard_normal_cdf(x: Array) -> Array:
+def _standard_normal_cdf(x: Array | float) -> Array:
     """Return the standard normal cumulative distribution function."""
     return 0.5 * (1.0 + erf(x / _SQRT_TWO))
 

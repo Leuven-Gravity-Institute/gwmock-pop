@@ -25,6 +25,7 @@ sources observed over a fixed detector-frame interval carries a single factor of
 from __future__ import annotations
 
 import jax.numpy as jnp
+import numpy as np
 from jax import Array
 
 from gwmock_pop.constants import MADAU_DICKINSON_GAMMA, MADAU_DICKINSON_KAPPA, MADAU_DICKINSON_Z_PEAK
@@ -37,7 +38,7 @@ from gwmock_pop.cosmology.flat_lambda_cdm import (
 
 
 def madau_dickinson_rate(
-    redshift: Array,
+    redshift: Array | np.ndarray,
     gamma: float = MADAU_DICKINSON_GAMMA,
     kappa: float = MADAU_DICKINSON_KAPPA,
     z_peak: float = MADAU_DICKINSON_Z_PEAK,

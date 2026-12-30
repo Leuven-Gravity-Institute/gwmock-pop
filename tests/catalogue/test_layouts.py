@@ -90,6 +90,25 @@ def test_a_pandas_frame_is_read_without_pandas(tmp_path):
         np.testing.assert_array_equal(read[name], values)
 
 
+@pytest.mark.parametrize("block", ["block0_items", "block0_values"])
+@pytest.mark.parametrize("stored", [None, hdf5.Group()], ids=["missing", "group"])
+def test_a_pandas_frame_with_an_incomplete_block_is_refused(tmp_path, block, stored):
+    """A block needs a dataset of names and one of values; an error names the file and the block."""
+    members = {
+        "block0_items": hdf5.Dataset(np.asarray(["ra"], dtype="S19")),
+        "block0_values": hdf5.Dataset(np.ones((N, 1))),
+    }
+    if stored is None:
+        del members[block]
+    else:
+        members[block] = stored
+    frame = hdf5.Group(members=members, attrs={"pandas_type": "frame"})
+    hdf5.write(hdf5.Group(members={"df": frame}), tmp_path / "f.hdf5")
+
+    with pytest.raises(PopulationValidationError, match=r"f\.hdf5 holds a pandas frame .*block"):
+        read_pandas_fixed_frame(tmp_path / "f.hdf5")
+
+
 def test_aligned_gwfish_rows_become_the_draw_columns(tmp_path):
     """Masses from the detector-frame chirp mass and m2/m1, Mpc to Gpc, signed spins, theta_jn as iota."""
     columns = _bns_frame(np.random.default_rng(2))

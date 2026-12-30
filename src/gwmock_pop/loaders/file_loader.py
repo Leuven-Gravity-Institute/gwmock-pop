@@ -52,7 +52,7 @@ def infer_population_file_format(path: str | os.PathLike) -> str:
     return file_format
 
 
-def _detached(error: BaseException) -> BaseException:
+def _detached[E: BaseException](error: E) -> E:
     """Copy an exception, and the exceptions it chains to, without their tracebacks."""
     detached = copy.copy(error)
     # copy.copy keeps the arguments and attributes (an OSError's filename, the notes) but not the chain. It shares
@@ -509,7 +509,7 @@ class FilePopulationLoader:
         if unknown_columns:
             raise ValueError(f"Column map references unknown columns: {unknown_columns}")
 
-        remapped_catalogue: dict[str, Array] = {}
+        remapped_catalogue: dict[str, np.ndarray] = {}
         for source_name, values in catalogue.items():
             target_name = column_map.get(source_name, source_name)
             if target_name in remapped_catalogue:

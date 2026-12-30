@@ -124,10 +124,15 @@ def write_hdf5_provenance(handle: hdf5.Group | h5py.File, record: dict[str, Any]
         handle: The root :class:`gwmock_data.hdf5.Group` of a catalogue about to be
             written, or an open, writable h5py file.
         record: The record to embed.
+
+    Raises:
+        TypeError: If the catalogue has a dataset where the record's group goes.
     """
     encoded = encode_provenance(record)
     if isinstance(handle, hdf5.Group):
         group = handle.members.setdefault(HDF5_METADATA_GROUP, hdf5.Group())
+        if not isinstance(group, hdf5.Group):
+            raise TypeError(f"The catalogue has a dataset called {HDF5_METADATA_GROUP!r}, the name its record needs.")
         group.members[HDF5_PROVENANCE_DATASET] = hdf5.Dataset(encoded)
         return
     group = handle.require_group(HDF5_METADATA_GROUP)

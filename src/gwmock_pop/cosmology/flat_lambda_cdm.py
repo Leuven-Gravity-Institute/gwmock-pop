@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-import jax
+import jax.core
 import jax.numpy as jnp
 import jax.scipy as jscipy
+import numpy as np
 from jax import Array
 
 from gwmock_pop.constants import PLANCK18_H0_KM_S_MPC, PLANCK18_OMEGA_M, SPEED_OF_LIGHT
@@ -15,7 +16,7 @@ MIN_LOOKUP_GRID_SIZE = 3
 MIN_LOOKUP_NONZERO_REDSHIFT = 1e-6
 
 
-def compute_normalized_hubble_parameter(redshift: Array, omega_m: Array) -> Array:
+def compute_normalized_hubble_parameter(redshift: Array | np.ndarray, omega_m: Array | float) -> Array:
     """Compute the normalized Hubble parameter.
 
     Args:
@@ -28,7 +29,7 @@ def compute_normalized_hubble_parameter(redshift: Array, omega_m: Array) -> Arra
     return jnp.sqrt(omega_m * (1.0 + redshift) ** 3 + (1.0 - omega_m))
 
 
-def compute_hubble_parameter(redshift: Array, hubble_constant: Array, omega_m: Array) -> Array:
+def compute_hubble_parameter(redshift: Array, hubble_constant: Array | float, omega_m: Array | float) -> Array:
     """Compute the Hubble parameter.
 
     Args:
@@ -42,7 +43,9 @@ def compute_hubble_parameter(redshift: Array, hubble_constant: Array, omega_m: A
     return hubble_constant * compute_normalized_hubble_parameter(redshift=redshift, omega_m=omega_m)
 
 
-def compute_comoving_distance(redshift: Array, hubble_constant: Array, omega_m: Array, n_grid: int = 1000) -> Array:
+def compute_comoving_distance(
+    redshift: Array, hubble_constant: Array | float, omega_m: Array | float, n_grid: int = 1000
+) -> Array:
     """Compute the comoving distance.
 
     Args:
@@ -74,7 +77,7 @@ def compute_comoving_distance(redshift: Array, hubble_constant: Array, omega_m: 
 
 
 def compute_differential_comoving_volume(
-    redshift: Array, hubble_constant: Array, omega_m: Array, n_grid: int = 1000
+    redshift: Array, hubble_constant: Array | float, omega_m: Array | float, n_grid: int = 1000
 ) -> Array:
     """Compute the differential comoving volume.
 
@@ -94,7 +97,9 @@ def compute_differential_comoving_volume(
     return 4 * jnp.pi * comoving_distance**2 / hubble_parameter * SPEED_OF_LIGHT / 1000
 
 
-def compute_luminosity_distance(redshift: Array, hubble_constant: Array, omega_m: Array, n_grid: int = 1000) -> Array:
+def compute_luminosity_distance(
+    redshift: Array, hubble_constant: Array | float, omega_m: Array | float, n_grid: int = 1000
+) -> Array:
     """Compute the luminosity distance.
 
     Args:

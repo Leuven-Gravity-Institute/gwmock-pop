@@ -61,6 +61,7 @@ import functools
 import hashlib
 import os
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -150,7 +151,8 @@ def read_iorio2023(path: str | os.PathLike[str], alpha: float = 1.0) -> MergingB
     digest = hashlib.sha256(table.read_bytes()).hexdigest()
     if digest != expected:
         raise PopulationValidationError(f"{table} has SHA-256 {digest}, not the pinned {expected}.")
-    columns = ("alpha", "Z", "BWorldtime", "GWtime", *_PROPERTIES)
+    # genfromtxt takes column names here, though numpy's own annotation allows only column numbers.
+    columns: Any = ("alpha", "Z", "BWorldtime", "GWtime", *_PROPERTIES)
     data = np.genfromtxt(table, delimiter=",", names=True, usecols=columns, dtype=None, encoding="utf-8")
     selected = data[data["alpha"] == alpha]
     if selected.size == 0:
