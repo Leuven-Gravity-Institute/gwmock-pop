@@ -3,6 +3,9 @@ ci:
     autofix_prs: true
     autoupdate_commit_msg: 'chore(deps): [pre-commit.ci] autoupdate'
     autofix_commit_msg: 'chore: [pre-commit.ci] autofix'
+    # pre-commit.ci cannot run the pyright hook, which needs uv; the pyright job in
+    # .github/workflows/ci.yml runs it instead.
+    skip: [pyright]
 
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -68,3 +71,14 @@ repos:
       rev: v8.30.1
       hooks:
           - id: gitleaks
+
+    - repo: local
+      hooks:
+          - id: pyright
+            name: pyright (type check)
+            # An environment of its own with Python 3.13: h5py has no wheel for 3.15 yet, so it is not
+            # installed there, and the check fails without it.
+            entry: uv run --isolated --frozen --python 3.13 pyright
+            language: system
+            pass_filenames: false
+            files: ^(src/.*\.pyi?|pyproject\.toml|uv\.lock)$
