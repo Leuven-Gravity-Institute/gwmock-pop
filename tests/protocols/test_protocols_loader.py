@@ -187,3 +187,18 @@ class TestExternalPopulationLoaderContracts:
         result = loader.simulate(n_samples)
         for value in result.values():
             assert isinstance(value, Array | np.ndarray)
+
+
+@pytest.mark.parametrize("protocol", [GWPopSimulator, ExternalPopulationLoader])
+def test_a_subclass_of_a_protocol_has_to_define_every_member(protocol: type) -> None:
+    """A class that names the protocol as its base and leaves one member out cannot be created.
+
+    Otherwise the missing member would be the protocol's own, which returns `None`.
+    """
+    members = {"parameter_names", "source_type", "simulate"}
+    defined = dict.fromkeys(members, lambda self: None)
+    type("Complete", (protocol,), defined)()
+    for missing in members:
+        incomplete = type("Incomplete", (protocol,), {name: body for name, body in defined.items() if name != missing})
+        with pytest.raises(TypeError, match=rf"abstract method '?{missing}\b"):
+            incomplete()
