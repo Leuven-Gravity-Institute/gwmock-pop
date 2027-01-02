@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
@@ -73,6 +74,7 @@ class GWPopSimulator(Protocol):
     """
 
     @property
+    @abstractmethod
     def parameter_names(self) -> Sequence[str]:
         """Stable ordered list of output parameter keys.
 
@@ -85,9 +87,9 @@ class GWPopSimulator(Protocol):
             authoritative list of keys present in every mapping returned by
             :meth:`simulate`.
         """
-        ...
 
     @property
+    @abstractmethod
     def source_type(self) -> str:
         """Non-empty routing key used by ``gwmock`` to select a signal simulator.
 
@@ -100,8 +102,8 @@ class GWPopSimulator(Protocol):
             Source type string (e.g. ``"bbh"``, ``"bns"``, ``"nsbh"``,
             ``"stochastic"``, ``"supernova"``, ``"cosmic_string"``).
         """
-        ...
 
+    @abstractmethod
     def simulate(self, n_samples: int | None, **kwargs: Any) -> Mapping[str, PopulationArray]:
         """Draw ``n_samples`` parameter sets from the population model, or the backend's own number.
 
@@ -127,4 +129,3 @@ class GWPopSimulator(Protocol):
             ``jax.Array`` of length ``n_samples``, or of the backend's own
             length when ``n_samples`` is ``None``.
         """
-        ...

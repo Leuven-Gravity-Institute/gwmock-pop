@@ -50,6 +50,7 @@ import hashlib
 import math
 import os
 import platform
+from abc import abstractmethod
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -731,19 +732,19 @@ class _DataSpan(Protocol):
     """The settings that place the data segments; every list's settings have them."""
 
     @property
+    @abstractmethod
     def start_time(self) -> float:
         """GPS time of the start of the data, in seconds."""
-        ...
 
     @property
+    @abstractmethod
     def segment_duration(self) -> float:
         """Duration of one data segment, in seconds."""
-        ...
 
     @property
+    @abstractmethod
     def n_segments(self) -> int:
         """Number of data segments."""
-        ...
 
 
 def _segment_range(start_time: np.ndarray, end_time: np.ndarray, settings: _DataSpan) -> dict[str, np.ndarray]:
