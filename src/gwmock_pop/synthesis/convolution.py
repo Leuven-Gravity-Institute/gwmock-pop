@@ -63,7 +63,6 @@ from __future__ import annotations
 
 import functools
 from dataclasses import dataclass
-from typing import overload
 
 import jax.numpy as jnp
 import numpy as np
@@ -164,13 +163,7 @@ class CosmicHistory:
         """
         return 0.01 * (1.0 + redshift) ** 2.6 / (1.0 + ((1.0 + redshift) / 3.2) ** 6.2)
 
-    @overload
-    def mean_log_metallicity(self, redshift: float) -> float: ...
-
-    @overload
-    def mean_log_metallicity(self, redshift: np.ndarray) -> np.ndarray: ...
-
-    def mean_log_metallicity(self, redshift: np.ndarray | float) -> np.ndarray | float:
+    def mean_log_metallicity(self, redshift: float) -> float:
         """Mean of the normal in log10(Z / Zsun) at a redshift, with cosmoRate's shift.
 
         Args:
